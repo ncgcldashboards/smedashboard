@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SME Financing Risk Dashboard (Q3 2023 - Q2 2025)</title>
+    <!-- Importing Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Simple transition for tab content */
+        .tab-content {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+
+    <div class="container mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+
+        <!-- Header -->
+        <header class="mb-6">
+            <h1 class="text-3xl font-bold text-gray-900">SME Financing Risk Dashboard</h1>
+            <p class="text-lg text-gray-600">Analysis Period: Q3 2023 - Q2 2025 | Based on NCGCL Risk Assessment</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="mb-6">
+            <div class="border-b border-gray-200">
+                <ul class="flex flex-wrap -mb-px" role="tablist">
+                    <li class="mr-2" role="presentation">
+                        <button class="tab-btn inline-block p-4 border-b-2 rounded-t-lg font-medium text-lg" id="analysis-tab" type="button" role="tab" aria-controls="analysis-content" aria-selected="true">
+                            Portfolio Analysis
+                        </button>
+                    </li>
+                    <li class="mr-2" role="presentation">
+                        <button class="tab-btn inline-block p-4 border-b-2 rounded-t-lg font-medium text-lg" id="behavior-tab" type="button" role="tab" aria-controls="behavior-content" aria-selected="false">
+                            Bank Behavior & Risk
+                        </button>
+                    </li>
+                    <li class="mr-2" role="presentation">
+                        <button class="tab-btn inline-block p-4 border-b-2 rounded-t-lg font-medium text-lg" id="implications-tab" type="button" role="tab" aria-controls="implications-content" aria-selected="false">
+                            Fiscal Implications
+                        </button>
+                    </li>
+                    <li class="mr-2" role="presentation">
+                        <button class="tab-btn inline-block p-4 border-b-2 rounded-t-lg font-medium text-lg" id="simulation-tab" type="button" role="tab" aria-controls="simulation-content" aria-selected="false">
+                            Loss Simulation
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Tab Content Panels -->
+        <main>
+            <!-- Tab 1: Portfolio Analysis (What Happened) -->
+            <div class="tab-content" id="analysis-content" role="tabpanel" aria-labelledby="analysis-tab">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">What Happened: A Policy-Driven Expansion</h2>
+                <p class="text-gray-700 mb-6">
+                    The period saw an unprecedented expansion in SME credit, catalyzed by the SBP's Risk Coverage Scheme (RCS) effective July 1, 2024. This led to massive growth but also introduced significant new risks.
+                </p>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-gray-500 text-sm font-medium uppercase">Total Portfolio (Jun 2025)</h3>
+                        <p class="text-3xl font-bold text-blue-600">PKR 761.6B</p>
+                        <p class="text-gray-600">from PKR 517.7B (Q3 2023)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-gray-500 text-sm font-medium uppercase">RCS Impact (Post-Jul '24)</h3>
+                        <p class="text-3xl font-bold text-green-600">+173.3%</p>
+                        <p class="text-gray-600">Acceleration in monthly credit</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-gray-500 text-sm font-medium uppercase">New Borrowers (H1 2025)</h3>
+                        <p class="text-3xl font-bold text-blue-600">92,606</p>
+                        <p class="text-gray-600">A 50.3% jump in 6 months</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-gray-500 text-sm font-medium uppercase">New Loan Avg. Size (Q2 '25)</h3>
+                        <p class="text-3xl font-bold text-yellow-600">PKR 1.40M</p>
+                        <p class="text-gray-600">vs. PKR 2.50M portfolio avg.</p>
+                    </div>
+                </div>
+
+                <!-- Charts & Data -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- The "Great Shift" Visual -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">The "Great Shift": Pre-RCS vs. Post-RCS</h3>
+                        <p class="mb-4 text-gray-700">The RCS dramatically changed lending velocity.</p>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-1/2">
+                                <h4 class="font-medium text-gray-600">Pre-RCS (Avg. Monthly Additions)</h4>
+                                <div class="bg-gray-200 rounded-full h-8 mt-2">
+                                    <div class="bg-gray-400 h-8 rounded-full flex items-center justify-end pr-2" style="width: 25%;">
+                                        <span class="text-sm font-medium text-white">PKR 6.3B</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-1/2">
+                                <h4 class="font-medium text-gray-600">Post-RCS (Avg. Monthly Additions)</h4>
+                                <div class="bg-gray-200 rounded-full h-8 mt-2">
+                                    <div class="bg-blue-500 h-8 rounded-full flex items-center justify-end pr-2" style="width: 100%;">
+                                        <span class="text-sm font-medium text-white">PKR 17.2B</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sector Concentration -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Portfolio Concentration Risk (Jun 2025)</h3>
+                        <p class="mb-4 text-gray-700">The portfolio is heavily skewed, making it vulnerable to sectoral shocks.</p>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-base font-medium text-blue-700">Wholesale & Retail Trade</span>
+                                    <span class="text-sm font-medium text-blue-700">34.34%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-blue-600 h-4 rounded-full" style="width: 34.34%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-base font-medium text-sky-700">Manufacturing</span>
+                                    <span class="text-sm font-medium text-sky-700">34.04%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-sky-600 h-4 rounded-full" style="width: 34.04%"></div>
+                                </div>
+                            </div>
+                             <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-base font-medium text-gray-700">All Other Sectors</span>
+                                    <span class="text-sm font-medium text-gray-700">31.62%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-gray-400 h-4 rounded-full" style="width: 31.62%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-yellow-800 bg-yellow-100 p-3 rounded-md">
+                            <strong>Risk:</strong> 68.4% of total exposure is tied to just two sectors, highly sensitive to consumer demand and industrial activity.
+                        </p>
+                    </div>
+
+                    <!-- New Borrower Risk -->
+                    <div class="bg-white p-6 rounded-lg shadow-md lg:col-span-2">
+                        <h3 class="text-xl font-semibold mb-4">The New Borrower Risk: Smaller & Unsecured</h3>
+                        <p class="mb-4 text-gray-700">The H1 2025 surge was characterized by a sharp drop in loan size, indicating a pivot to high-volume, transactional, and often "clean" (unsecured) lending.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Metric</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dec 2024</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jun 2025</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">New Loans (Q2 '25)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Avg. Ticket Size</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-gray-700">PKR 3.49M</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-gray-700 font-semibold">PKR 2.50M</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-red-600 font-bold">PKR 1.40M</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="mt-4 text-sm text-red-800 bg-red-100 p-3 rounded-md">
+                            <strong>Implication:</strong> This new vintage of loans has a significantly higher potential Loss Given Default (LGD) due to a lack of collateral, elevating the portfolio's overall risk profile.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Tab 2: Bank Behavior & Risk -->
+            <div class="tab-content hidden" id="behavior-content" role="tabpanel" aria-labelledby="behavior-tab">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Bank Behavior: The "Search for Yield"</h2>
+                <p class="text-gray-700 mb-6">
+                    The report indicates the RCS was effective because the primary barrier to SME lending was not bank liquidity, but the **perceived high risk** of the sector. The guarantee provided a "government-backed backstop," lowering the risk threshold.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Shifting Risk Appetite -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Evolving Risk Appetite: Q4 2024 vs. Q2 2025</h3>
+                        <p class="mb-4 text-gray-700">Banks' lending focus shifted over time, moving from "safer" asset-heavy sectors to "riskier" service-based sectors as they searched for yield.</p>
+                        
+                        <h4 class="font-semibold text-gray-800 mb-2">Share of Quarterly Growth (Q4 2024)</h4>
+                        <div class="w-full bg-gray-200 rounded-full h-4 mb-4">
+                            <div class="bg-sky-600 h-4 rounded-full" style="width: 52.28%" title="Manufacturing"></div>
+                        </div>
+                        <p class="text-sm mb-4 -mt-3 text-gray-600">Initial surge focused on familiar <strong class="text-sky-700">Manufacturing (52.3%)</strong>.</p>
+
+                        <h4 class="font-semibold text-gray-800 mb-2">Share of Quarterly Growth (Q2 2025)</h4>
+                        <div class="w-full bg-gray-200 rounded-full h-4 mb-4 flex">
+                            <div class="bg-blue-600 h-4" style="width: 45.89%" title="Wholesale/Retail"></div>
+                            <div class="bg-yellow-500 h-4" style="width: 23.20%" title="Other Services"></div>
+                            <div class="bg-sky-600 h-4 rounded-r-full" style="width: 8.53%" title="Manufacturing"></div>
+                        </div>
+                        <p class="text-sm mb-4 -mt-3 text-gray-600">Pivot to <strong class="text-blue-700">Wholesale/Retail (45.9%)</strong> and <strong class="text-yellow-700">Other Services (23.2%)</strong>.</p>
+
+                        <p class="mt-4 text-sm text-yellow-800 bg-yellow-100 p-3 rounded-md">
+                            <strong>Finding:</strong> This demonstrates a "progressive movement down the credit quality curve," as banks use the guarantee to finance segments they previously deemed commercially unviable.
+                        </p>
+                    </div>
+
+                    <!-- LIKELY BANK RESPONSE (User's Question) -->
+                    <div class="bg-white p-6 rounded-lg shadow-md border-4 border-red-200">
+                        <h3 class="text-xl font-semibold mb-4 text-red-700">Predicted Bank Response if Guarantees are Withdrawn</h3>
+                        <p class="mb-4 text-gray-700">
+                            The report shows banks are lending to new, riskier segments *only because* the guarantee lowers their "perceived high risk." Withdrawing the guarantee would instantly reverse this dynamic.
+                        </p>
+                        <ul class="space-y-3 list-disc list-inside">
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Immediate "Flight to Quality":</strong> Banks would retreat from the high-risk, unsecured segments (like "Other personal services") they just entered.
+                            </li>
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Sharp Credit Contraction:</strong> A "credit crunch" would hit the 92,000+ new, smaller borrowers who are most reliant on this financing for working capital.
+                            </li>
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Revert to Pre-RCS Behavior:</strong> Lending would contract and refocus on larger, safer, asset-heavy clients (i.e., Manufacturing), excluding the very SMEs the scheme was designed to help.
+                            </li>
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Triggered Defaults:</strong> The withdrawal of working capital lines could itself trigger a wave of defaults, as businesses would be unable to service new loans.
+                            </li>
+                        </ul>
+                        <p class="mt-4 text-sm text-red-800 bg-red-100 p-3 rounded-md">
+                            <strong>Conclusion:</strong> The new credit expansion is highly dependent on the guarantee. Its removal would likely cause a severe and immediate contraction, harming the most vulnerable new borrowers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Fiscal Implications (The "So What?") -->
+            <div class="tab-content hidden" id="implications-content" role="tabpanel" aria-labelledby="implications-tab">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Fiscal Implications & Outlook (The "Bill")</h2>
+                <p class="text-gray-700 mb-6">
+                    The government, through the Ministry of Finance, has assumed significant and quantifiable exposure. The nature of this risk is also new: a high volume of small claims rather than a few large ones.
+                </p>
+
+                <!-- Key Fiscal Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-gray-500 text-sm font-medium uppercase">RCS-Eligible Portfolio (EAD)</h3>
+                        <p class="text-3xl font-bold text-gray-800">PKR 187.0B</p>
+                        <p class="text-gray-600">(Net growth post-Jul '24)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-gray-500 text-sm font-medium uppercase">Ministry's Max First-Loss Exposure</h3>
+                        <p class="text-3xl font-bold text-red-600">PKR 27.1B</p>
+                        <p class="text-gray-600">(20% for SEs, 10% for MEs)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-gray-500 text-sm font-medium uppercase">Total Portfolio Expected Loss</h3>
+                        <p class="text-3xl font-bold text-gray-800">PKR 41.7B</p>
+                        <p class="text-gray-600">(Base Case for entire SME book)</p>
+                    </div>
+                </div>
+
+                <!-- Forecasted Claims -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Forecasted 12-Month Guarantee Claims</h3>
+                        <p class="mb-4 text-gray-700">This is the direct, forward-looking budgetary impact for the Ministry of Finance.</p>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-md bg-green-50 border border-green-200">
+                                <h4 class="font-semibold text-green-700">Benign Case</h4>
+                                <p class="text-2xl font-bold text-green-600">PKR 1.63 Billion</p>
+                                <p class="text-sm text-gray-600">(Assumes 6.0% Forward PD)</p>
+                            </div>
+                            <div class="p-4 rounded-md bg-blue-50 border border-blue-200">
+                                <h4 class="font-semibold text-blue-700">Central Case (Base Budget)</h4>
+                                <p class="text-2xl font-bold text-blue-600">PKR 2.30 Billion</p>
+                                <p class="text-sm text-gray-600">(Assumes 8.5% Forward PD)</p>
+                            </div>
+                            <div class="p-4 rounded-md bg-red-50 border border-red-200">
+                                <h4 class="font-semibold text-red-700">New Stress Case (Contingent Fund)</h4>
+                                <p class="text-2xl font-bold text-red-600">PKR 5.42 Billion</p>
+                                <p class="text-sm text-gray-600">(Assumes 20.0% Forward PD, reflecting high-risk unsecured loans)</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">NCGCL Strategic Recommendations</h3>
+                        <p class="mb-4 text-gray-700">To manage the identified risks, the report suggests four key actions for the Ministry and SBP:</p>
+                        <ul class="space-y-4 list-decimal list-inside">
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Adopt Tiered Budgeting:</strong>
+                                Allocate a base budget of PKR 2.30B and a contingent reserve to cover the stress scenario of PKR 3.66B.
+                            </li>
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Request Enhanced SBP Reporting:</strong>
+                                Need "vintage analysis" to track the NPLs of the post-July 2024 loans separately, with a specific field for collateral status (secured vs. unsecured).
+                            </li>
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Implement Targeted Monitoring:</strong>
+                                Conduct enhanced surveillance of high-risk sub-sectors ("95 - Other personal services," "47 - Retail trade," "46 - Wholesale trade").
+                            </li>
+                            <li class="text-gray-800">
+                                <strong class="font-semibold">Initiate Mid-Term RCS Review:</strong>
+                                The scheme may be creating "adverse selection" (incentivizing high-risk unsecured lending). Review parameters to better align bank incentives with prudent risk management.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Loss Simulation (NEW) -->
+            <div class="tab-content hidden" id="simulation-content" role="tabpanel" aria-labelledby="simulation-tab">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">RCS Portfolio Loss Simulation</h2>
+                <p class="text-gray-700 mb-6">
+                    This simulation shows the potential <strong>total Expected Loss (EL)</strong> on the <strong>PKR 187.0B RCS-eligible portfolio</strong> (net new loans since July 1, 2024).
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Simulation Chart -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Total Expected Loss (EL) vs. PD%</h3>
+                        <p class="text-gray-700 mb-6">
+                            This chart visualizes the total potential loss for the <strong>PKR 187.0B RCS-covered portfolio</strong>. It assumes a high <strong>LGD of 75%</strong> for this predominantly unsecured vintage.
+                        </p>
+                        <div class="space-y-4">
+                            <!-- Chart Bars -->
+                            <div class="flex items-center">
+                                <div class="w-36 shrink-0 text-sm font-medium text-gray-700 pr-2">Benign Case (6.0% PD)</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-6">
+                                    <div class="bg-green-500 h-6 rounded-full flex items-center justify-end pr-3" style="width: 30%;">
+                                        <span class="text-sm font-medium text-white">PKR 8.4B</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-36 shrink-0 text-sm font-medium text-gray-700 pr-2">Central Case (8.5% PD)</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-6">
+                                    <div class="bg-blue-500 h-6 rounded-full flex items-center justify-end pr-3" style="width: 42.5%;">
+                                        <span class="text-sm font-medium text-white">PKR 11.9B</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-36 shrink-0 text-sm font-medium text-gray-700 pr-2">Prudent Stress (13.5% PD)</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-6">
+                                    <div class="bg-yellow-500 h-6 rounded-full flex items-center justify-end pr-3" style="width: 67.5%;">
+                                        <span class="text-sm font-medium text-white">PKR 18.9B</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-36 shrink-0 text-sm font-medium text-gray-700 pr-2">New Stress (20.0% PD)</div>
+                                <div class="flex-1 bg-gray-200 rounded-full h-6">
+                                    <div class="bg-red-500 h-6 rounded-full flex items-center justify-end pr-3" style="width: 100%;">
+                                        <span class="text-sm font-medium text-white">PKR 28.1B</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-yellow-800 bg-yellow-100 p-3 rounded-md">
+                            <strong>Note:</strong> This is the <strong>total potential loss</strong> on the new loans, which would be shared by banks and the government. The government's direct first-loss payout (guarantee claims) is forecasted separately in the "Fiscal Implications" tab.
+                        </p>
+                    </div>
+
+                    <!-- Assumptions Box -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4">Simulation Assumptions</h3>
+                        <p class="mb-4 text-gray-700">The calculation is based on the following parameters derived from the risk report:</p>
+                        <ul class="space-y-4">
+                            <li>
+                                <strong class="block text-gray-800">Exposure at Default (EAD):</strong>
+                                <span class="font-normal text-gray-600">PKR 187.0 Billion (Total net growth in SME financing from July '24 to June '25).</span>
+                            </li>
+                            <li>
+                                <strong class="block text-gray-800">Loss Given Default (LGD):</strong>
+                                <span class="font-normal text-gray-600">75% (A high LGD is assumed for the new vintage of predominantly "clean" or unsecured loans, as per Section 4.1).</span>
+                            </li>
+                            <li>
+                                <strong class="block text-gray-800">Probability of Default (PD):</strong>
+                                <span class="font-normal text-gray-600">This is the variable being tested (6.0%, 8.5%, 13.5%, 20.0%) to model different economic scenarios.</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-gray-200">
+                            <h4 class="font-semibold text-gray-800">Formula:</h4>
+                            <p class="font-mono text-sm text-gray-600 bg-gray-100 p-3 rounded-md mt-2">Expected Loss = EAD × PD × LGD</p>
+                            <p class="font-mono text-sm text-gray-600 bg-gray-100 p-3 rounded-md mt-2">e.g., (Stress 20%)<br>PKR 28.1B = 187.0B × 20.0% × 75%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript for Tab Switching -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Function to set the active tab
+            function setActiveTab(tabId) {
+                tabs.forEach(tab => {
+                    const controls = tab.getAttribute('aria-controls');
+                    if (tab.id === tabId) {
+                        tab.setAttribute('aria-selected', 'true');
+                        tab.classList.add('border-blue-600', 'text-blue-600');
+                        tab.classList.remove('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                    } else {
+                        tab.setAttribute('aria-selected', 'false');
+                        tab.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                        tab.classList.remove('border-blue-600', 'text-blue-600');
+                    }
+                });
+
+                tabContents.forEach(content => {
+                    if (content.id === (tabId.split('-')[0] + '-content')) {
+                        content.classList.remove('hidden');
+                        // Trigger reflow for transition
+                        void content.offsetWidth;
+                        content.style.opacity = 1;
+                    } else {
+                        content.classList.add('hidden');
+                        content.style.opacity = 0;
+                    }
+                });
+            }
+
+            // Add click event listener to each tab
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    setActiveTab(this.id);
+                });
+            });
+
+            // Set the first tab as active by default
+            setActiveTab('analysis-tab');
+        });
+    </script>
+
+</body>
+</html>
